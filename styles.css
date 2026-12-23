@@ -1,0 +1,533 @@
+:root {
+  --bg-outer: #ebe7df;
+  --bg-card: #faf8f4;
+  --bg-row: #ffffff;
+  --border-row: #e8e1d5;
+  --border-row-hover: #c59b5f;
+  --text-primary: #14241d;
+  --text-secondary: #5e6662;
+  --gold: #c59b5f;
+  --gold-dark: #a67c41;
+  --forest-dark: #11241c;
+  --wa-green: #25d366;
+  --wa-green-dark: #16a34a;
+  --shadow-card: 0 18px 45px rgba(20, 36, 29, 0.08);
+  --shadow-row: 0 4px 12px rgba(20, 36, 29, 0.04);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 12px;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 470px;
+}
+
+.nfc-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid #e4ddd0;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Subtle decorative botanical line art */
+.decor-top-right,
+.decor-bottom-left {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decor-top-right {
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 185px;
+}
+
+.decor-bottom-left {
+  bottom: 92px;
+  left: 0;
+  width: 130px;
+  height: 130px;
+}
+
+/* Header */
+.card-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 28px 24px 12px;
+}
+
+.logo-frame {
+  width: 220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clinic-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.clinic-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.clinic-subtitle {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #37443d;
+}
+
+/* Links List */
+.links-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 4px 22px 12px;
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #ffffff 0%, #fcfaf6 100%);
+  border: 1px solid #e6dccb;
+  border-radius: 12px;
+  padding: 11px 14px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 10px rgba(20, 36, 29, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-row:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 18px rgba(197, 155, 95, 0.14);
+}
+
+.link-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.link-full {
+  gap: 13px;
+}
+
+.icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-phone {
+  background: #f6efe2;
+  color: var(--forest-dark);
+  border: 1px solid rgba(197, 155, 95, 0.35);
+}
+
+.icon-whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(37, 211, 102, 0.25);
+}
+
+.icon-whatsapp svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-wa-group {
+  background: #eafaf0;
+  color: var(--wa-green-dark);
+  border: 1px solid rgba(37, 211, 102, 0.32);
+}
+
+.link-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #182720;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  background: #faf6ee;
+  color: var(--gold-dark);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.action-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.action-btn:hover {
+  background: #f2e8d7;
+  border-color: rgba(197, 155, 95, 0.35);
+}
+
+.external-wa {
+  background: #eefaf2;
+  color: var(--wa-green-dark);
+}
+
+.external-wa:hover {
+  background: #ddf5e6;
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+/* Minimal Sparkle Divider */
+.luxury-divider {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 36px 8px;
+}
+
+.luxury-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 155, 95, 0.45), transparent);
+}
+
+.luxury-sparkle {
+  font-size: 0.72rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* 4 Circular Social / Web Icons */
+.social-circles {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 4px 22px 20px;
+}
+
+.circle-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e4dac8;
+  box-shadow: 0 4px 14px rgba(20, 36, 29, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.circle-btn:hover {
+  transform: translateY(-2.5px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 18px rgba(197, 155, 95, 0.2);
+}
+
+.circle-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.circle-web {
+  color: #1b5e3f;
+}
+
+.circle-facebook {
+  color: #1877f2;
+}
+
+.circle-instagram {
+  color: #e1306c;
+}
+
+.circle-maps {
+  color: #1b5e3f;
+}
+
+/* Footer Banner matching reference */
+.card-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-wave {
+  line-height: 0;
+  margin-bottom: -1px;
+}
+
+.footer-wave svg {
+  width: 100%;
+  height: 22px;
+  display: block;
+}
+
+.footer-dark {
+  background: var(--forest-dark);
+  text-align: center;
+  padding: 12px 20px 16px;
+}
+
+.footer-tagline-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.footer-line {
+  width: 34px;
+  height: 1px;
+  background: rgba(197, 155, 95, 0.55);
+}
+
+.footer-italic {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.footer-brand {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.footer-strip {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.strip-line {
+  width: 32px;
+  height: 1px;
+  background: rgba(197, 155, 95, 0.5);
+}
+
+.strip-text {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #3d4742;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--forest-dark);
+  color: #ffffff;
+  border: 1px solid var(--gold);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+    background: var(--bg-card);
+    min-height: 100dvh;
+  }
+
+  .page-wrapper {
+    height: 100dvh;
+  }
+
+  .nfc-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .decor-top-right {
+    width: 125px;
+    height: 155px;
+  }
+
+  .decor-bottom-left {
+    bottom: 64px;
+    width: 105px;
+    height: 105px;
+  }
+
+  .card-header {
+    padding: 12px 16px 4px;
+  }
+
+  .logo-frame {
+    width: clamp(155px, 42vw, 190px);
+  }
+
+  .links-list {
+    gap: 7px;
+    padding: 4px 16px 8px;
+  }
+
+  .link-row {
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+
+  .icon-badge {
+    width: 28px;
+    height: 28px;
+  }
+
+  .icon-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .action-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .action-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .luxury-divider {
+    padding: 0 32px 4px;
+  }
+
+  .link-title {
+    font-size: 0.9rem;
+  }
+
+  .social-circles {
+    gap: 16px;
+    padding: 2px 16px 8px;
+  }
+
+  .circle-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .circle-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer-wave svg {
+    height: 18px;
+  }
+
+  .footer-dark {
+    padding: 10px 16px 14px;
+  }
+
+  .footer-strip {
+    padding: 7px 16px;
+  }
+}
